@@ -4,40 +4,30 @@
 #include<vector>
 using namespace std;
 
-class Solution
+int majorityElement(vector<int>&nums)
 {
-public:
-    int majorityElement(vector<int> &nums)
+    int n = nums.size();
+
+    for(int i=0;i<n;i++)
     {
-        int n = nums.size();
-
-        for (int val : nums)
+        int count = 0;
+        for(int j=0;j<n;j++)
         {
-            int freq = 0;
-
-            for (int el : nums)
+            if(nums[j] == nums[i])
             {
-                if (el == val)
-                {
-                    freq++;
-                }
-            }
-
-            if (freq > n / 2)
-            {
-                return val;
+                count++;
             }
         }
-        return -1;
+        if(count > n/2)
+        {
+            return nums[i];
+        }
     }
-};
+    return -1;
+}
 int main()
 {
-       vector<int> nums  = {2,2,1,1,1,2,2};
-
-       Solution slobj;
-
-       cout<<"Majority Element ="<<slobj.majorityElement(nums)<<endl;
-       return 0;
-
+    vector<int>nums = {2,2,6,2,7};
+    cout<<"Majority Element is :-"<<majorityElement(nums)<<endl;
+    return 0;
 }

@@ -1,43 +1,17 @@
 // Optimized Way//
 #include <iostream>
 #include <vector>
-#include<algorithm>N
+#include<algorithm>
 using namespace std;
 
-class Solution
+int majorityElement(vector<int>&nums)
 {
-public:
-    int majorityElement(vector<int> &nums )
-    {
-        int n = nums.size();
-       
-        sort(nums.begin(), nums.end());
-        int freq = 1, ans = nums[0];
-        for (int i = 1; i < n; i++)
-        {
-            if (nums[i] == nums[i - 1])
-            {
-                freq++;
-            }
-            else
-            {
-                freq = 1;
-                ans = nums[i];
-            }
-            if (freq > n / 2)
-            {
-                return ans;
-            }
-        }
-        return ans;
-    }
-};
+    sort(nums.begin(),nums.end());
+    return nums[nums.size()/2];
+}
 int main()
 {
-    vector<int> nums = {2, 2, 1, 1, 1, 2, 2};
-
-    Solution slobj;
-
-    cout<<"Majority Element ="<<slobj.majorityElement(nums)<<endl;
+    vector<int> nums = {2,2,6,2,7};
+    cout<<"Majority Element is :-"<<majorityElement(nums)<<endl;
     return 0;
 }

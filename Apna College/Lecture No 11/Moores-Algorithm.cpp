@@ -3,30 +3,33 @@
 #include<iostream>
 #include<vector>
 using namespace std;
-class Solution {
-public:
-    int majorityElement(vector<int>& nums) {
-        int freq = 0, ans = 0;
-        for (int i = 0; i < nums.size(); i++) {
-            if (freq == 0) {
-                ans = nums[i];
-            }
-            if (ans == nums[i]) {
-                freq++;
-            } else {
-                freq--;
-            }
+
+int majorityElement(vector<int> &nums)
+{
+    int candidate = 0;
+    int count = 0;
+
+    for(int i=0;i<nums.size();i++)
+    {
+        if (count == 0)
+        {
+            candidate = nums[i];
         }
-        return ans;
+        if(nums[i] == candidate)
+        {
+            count++;
+        }
+        else
+        {
+            count--;
+        }
+        
     }
-};
+    return candidate;
+}
 int main()
 {
-    vector<int> nums = {2,2,1,1,1,2,2};
-
-    Solution slobj;
-
-    cout<<"Majority Element ="<<slobj.majorityElement(nums)<<endl;
-
+    vector<int> nums = {2,2,6,2,7};
+    cout<<"Majority Element is :-"<<majorityElement(nums)<<endl;
     return 0;
 }
