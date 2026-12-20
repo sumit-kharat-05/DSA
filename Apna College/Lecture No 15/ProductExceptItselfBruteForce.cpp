@@ -1,4 +1,4 @@
-// ProductExceptItself
+// ProductExceptItselfBruteForce
 
 #include <iostream>
 #include <vector>
